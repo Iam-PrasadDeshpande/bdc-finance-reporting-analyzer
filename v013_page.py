@@ -31,7 +31,7 @@ ONTO_VIEWS = ["How data flows", "How components are wired", "Concept model"]
 HOME_TABS = ["How it works", "Delta journey", "Agents & architecture"]
 AGENT_TABS = ["Ask the agents", "Agent catalog", "Technical options"]
 ARCH_TABS = ["Live run", "Complete architecture", "Adapters", "Diagrams"]
-RELEASE = "0.13.21"
+RELEASE = "0.13.22"
 FIND_DIRS = ["Process → data products", "Data product → processes", "SAP-published Finance catalog"]
 SPACE_SLUGS = {"Delta journey": "delta-journey", "Find": "find", "Ontology": "ontology", "Agents": "agents", "Architecture & operations": "architecture"}
 SPACE_BY_SLUG = {v: k for k, v in SPACE_SLUGS.items()}
@@ -283,7 +283,7 @@ def render() -> None:
             {"Delta journey": _journey, "Find": _find, "Ontology": _ontology, "Agents": _agents, "Architecture & operations": _architecture}[ss["tabs_space"]](res, s, scn, tech)
         st.markdown(T.legal_html(), unsafe_allow_html=True)
     ev = status.load_evidence()
-    st.markdown(T.footer(f" &middot; v{RELEASE} &middot; evidence recorded {T.esc(ev.get('recorded', 'n/a'))}"), unsafe_allow_html=True)
+    st.markdown(T.footer(f" &middot; evidence recorded {T.esc(ev.get('recorded', 'n/a'))}", RELEASE), unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------------------------------------------- shared widgets
