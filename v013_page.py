@@ -31,7 +31,7 @@ ONTO_VIEWS = ["How data flows", "How components are wired", "Concept model"]
 HOME_TABS = ["How it works", "Delta journey", "Agents & architecture"]
 AGENT_TABS = ["Ask the agents", "Agent catalog", "Technical options"]
 ARCH_TABS = ["Live run", "Complete architecture", "Adapters", "Diagrams"]
-RELEASE = "0.13.20"
+RELEASE = "0.13.21"
 FIND_DIRS = ["Process → data products", "Data product → processes", "SAP-published Finance catalog"]
 SPACE_SLUGS = {"Delta journey": "delta-journey", "Find": "find", "Ontology": "ontology", "Agents": "agents", "Architecture & operations": "architecture"}
 SPACE_BY_SLUG = {v: k for k, v in SPACE_SLUGS.items()}
@@ -770,6 +770,7 @@ def _stage1(res, s, scn, tech):
     m[2].metric("Customizations in standard SAP", sm["customizations"])
     m[3].metric("Business-rule differences", sm["rule_differences"])
     m[4].metric("Product coverage gaps", sm["coverage_gaps"])
+    _scenario_context(s, rows)
     st.radio("Start from", START, horizontal=True, key="ag_start")
     st.caption("Start from an S/4HANA object to see what the customer changed and which delivered product covers it; start from a data product when reporting is built on data products "
                "and you want to drive one product through solution, Datasphere, reconciliation and readiness. 'All' shows both.")
@@ -793,6 +794,26 @@ def _stage1(res, s, scn, tech):
         _a2(res, s, tech)
         _a3(res, s, tech)
         _a4(res, s, tech)
+
+
+def _scenario_context(s, rows) -> None:
+    """Landscape context for the delta register: which systems were compared and who is authoritative for FI (synthetic)."""
+    top = s["topology"]
+    systems = top["systems"]
+    srcs = sorted({r["system"] for r in rows})
+    cf = [k for k, v in systems.items() if v.get("type") == "CFIN"]
+    if not cf:
+        st.markdown(f'<div class="ag-note">Landscape: one source system compared ({T.esc(", ".join(srcs))}); no Central Finance in this scenario.</div>', unsafe_allow_html=True)
+        return
+    repl = sorted(k.replace("|", " company code ") for k, a in top["fi_authority"].items() if a in cf)
+    own = sorted(k.replace("|", " company code ") for k, a in top["fi_authority"].items() if a not in cf)
+    st.markdown(
+        '<div class="ag-panel"><div class="ag-kicker">Landscape in this scenario (synthetic)</div>'
+        f'<div style="font-size:.86rem;line-height:1.5">Objects below are compared in the source systems <b>{T.esc(", ".join(srcs))}</b>. '
+        f'<b>Central Finance ({T.esc(", ".join(cf))})</b> holds replicated FI for <b>{T.esc("; ".join(repl) or "none")}</b>; '
+        f'FI for <b>{T.esc("; ".join(own) or "none")}</b> stays authoritative in its source system. Exactly one FI source per company code: source and replicated FI are never summed. '
+        'The Central Finance system is not a register row here (it holds replicated documents and mappings, not source objects); its check is stage 4, Compare and reconcile.</div></div>',
+        unsafe_allow_html=True)
 
 
 def _use_import_example() -> None:
@@ -848,6 +869,12 @@ def _csn_flow(inv_bytes: bytes, csn_bytes: bytes):
         return None
     st.warning("The CSN reader follows SAP's published CSN Interop format but has not yet been run on a real SAP data-product file. Treat the result as a method check, not a finding.")
     ents = list(csn.entities(doc))
+    with st.expander("File intake report (what was read and what could not be interpreted)"):
+        rp = csn.intake_report(doc)
+        table([{"measure": k, "value": str(v)} for k, v in rp.items() if k not in ("errors", "valid") and not isinstance(v, (dict, list))] +
+              [{"measure": k, "value": ", ".join(f"{a}: {b}" for a, b in v.items()) or "none"} for k, v in rp.items() if isinstance(v, dict)] +
+              [{"measure": "ignored_kinds", "value": ", ".join(rp["ignored_kinds"]) or "none"}], 360)
+        st.caption("Unresolved types are read as plain text without a size, so they cannot create a precision difference; a high count means the reader needs adjusting before its output is trusted.")
     objs = sorted({o["business_object"] for o in (inv.get("objects") or []) if isinstance(o, dict) and isinstance(o.get("business_object"), str)})
     sug = csn.suggest_covers(doc, inv)
     st.markdown("**What the file does not say - you state it**")
