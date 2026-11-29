@@ -1,6 +1,6 @@
 {
  "staged_utc": "2026-11-28",
- "source_build_manifest_sha256": "6b4dc7f1b20c01b082d0775ba572422c37e7d853afdf39c8f5217906a7cb8559",
+ "source_build_manifest_sha256": "a3730fa1b10c5c0953de7688952304c51f93c10f48345db4b51c8bf12b0b14bd",
  "files": [
   {
    "path": ".gitignore",
@@ -144,7 +144,7 @@
   },
   {
    "path": "bdcwb/release_evidence.json",
-   "sha256": "3cdd4eb935f75a14933f817819986529f5adac3bb7b34a8dc047887bb5bde57f",
+   "sha256": "56d01106653ffcae6c36a7ae4066b2c8f9ce557351b45d28bf35f83bc6b21ce5",
    "bytes": 696
   },
   {
@@ -234,17 +234,17 @@
   },
   {
    "path": "suite_theme.py",
-   "sha256": "528558960150e0306238499c4f3c05459780016fd29416a2b7c66e09ca1e7c8e",
-   "bytes": 30977
+   "sha256": "3ca287012e23bf734f80f34c746f3b545f7e0776f206015b24238ae99513820d",
+   "bytes": 32301
   },
   {
    "path": "v013_page.py",
-   "sha256": "e6c507a26bdbb0e69a8e64ed74201988b7fc794de3954fdd9a1f64670fc196a1",
-   "bytes": 100938
+   "sha256": "cab0b0cef2195d5976e4def0f0465671457113ffb8f5a4d4d0123158d62f8432",
+   "bytes": 100927
   }
  ],
  "audit_status": "PASS",
  "hard_findings": 0,
  "soft_findings": 18,
- "release": "v0.13.21"
+ "release": "v0.13.22"
 }

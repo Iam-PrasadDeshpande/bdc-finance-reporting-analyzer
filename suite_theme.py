@@ -185,6 +185,7 @@ svg.dg text{font-family:inherit}
 /* footer */
 .ag-foot{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--surface);border-top:1px solid var(--line);padding:.35rem 1.2rem;font-size:.72rem;color:var(--muted)}
 .ag-foot b{color:var(--ink)}
+.ag-ver{display:inline-block;padding:.05rem .45rem;margin-right:.4rem;border:1px solid var(--accent-line);border-radius:5px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:.7rem;white-space:nowrap}
 [data-testid="stCaptionContainer"]{opacity:1!important}
 h1.ag-title{margin:0;padding:0;font-size:1.12rem;font-weight:700;line-height:1.25;letter-spacing:normal;font-family:inherit}
 @media(max-width:700px){.ag-foot{position:static;margin-top:1rem}}
@@ -218,6 +219,15 @@ h1.ag-title{margin:0;padding:0;font-size:1.12rem;font-weight:700;line-height:1.2
 .stApp:has([data-testid="stSidebar"][data-collapsed="false"]) .st-key-shell [data-testid="stHorizontalBlock"]{width:100%%!important;max-width:100%%!important}
 @media(max-width:999px){.stApp .st-key-shell,.stApp .ag-foot{left:0!important}}
 @media(max-width:900px){.ag-flow{grid-template-columns:1fr}.ag-flow .arrow{display:none}.ag-h1{font-size:1.6rem}}
+/* phone width: the header scrolls with the page instead of covering a third of the screen; navigation is the Menu popover; no overlapping controls */
+@media(max-width:700px){
+.stApp .st-key-shell{position:static!important;width:auto!important;padding:.4rem .6rem!important}
+.stApp .block-container{padding-top:.6rem!important;padding-left:.8rem!important;padding-right:.8rem!important}
+.st-key-shell_old,.st-key-shell [data-testid="stColumn"]:has(.st-key-shell_old){display:none!important}
+header[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]{display:none!important}
+.st-key-shell [data-testid="stColumn"]:has(.ag-brand){flex:1 1 100%%!important}
+.st-key-shell [data-testid="stColumn"]:has(.ag-brand) [data-testid="stVerticalBlock"],.st-key-shell [data-testid="stColumn"]:has(.ag-brand) [data-testid="stElementContainer"],.st-key-shell [data-testid="stColumn"]:has(.ag-brand) [data-testid="stMarkdown"]{height:auto!important;min-height:3rem}
+}
 """
 _HIDE_SIDEBAR = ""
 
@@ -328,8 +338,9 @@ def flow(items: list[tuple[str, str, str]], selected: int = 1) -> str:
     return f'<div class="ag-flow" style="grid-template-columns:{cols}">' + "".join(parts) + "</div>"
 
 
-def footer(extra: str = "") -> str:
-    return ('<div class="ag-foot"><b>Demo and learning purposes only.</b> Synthetic finance data; no live SAP, BDC or Datasphere system is connected. '
+def footer(extra: str = "", version: str = "") -> str:
+    chip = f'<span class="ag-ver" title="Application version">v{esc(version)}</span> ' if version else ""
+    return ('<div class="ag-foot">' + chip + '<b>Demo and learning purposes only.</b> Synthetic finance data; no live SAP, BDC or Datasphere system is connected. '
             'SYNTHETIC_PASS is not a live Finance validation. Independent prototype, not affiliated with SAP. &copy; 2026 Prasad Deshpande &middot; Independent work &middot; '
             '<a href="https://www.prasaddeshpande.com" target="_blank" rel="noopener noreferrer">www.prasaddeshpande.com</a>' + extra + "</div>")
 
