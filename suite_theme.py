@@ -226,6 +226,12 @@ h1.ag-title{margin:0;padding:0;font-size:1.12rem;font-weight:700;line-height:1.2
 .st-key-shell_old,.st-key-shell [data-testid="stColumn"]:has(.st-key-shell_old){display:none!important}
 header[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]{display:none!important}
 .st-key-shell [data-testid="stColumn"]:has(.ag-brand){flex:1 1 100%%!important}
+.ag-flow{grid-template-columns:1fr!important}.ag-flow .arrow{display:none}
+[class*="st-key-chips"] [data-testid="stColumn"]{max-width:100%%!important}
+[class*="st-key-chips"] button{white-space:normal!important;text-align:left;height:auto!important;max-width:100%%}
+[class*="st-key-chips"] button p{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.stApp .block-container [data-testid="stHorizontalBlock"]:not(.st-key-shell *):not([class*="st-key-chips"] *){flex-wrap:wrap!important}
+.stApp .block-container [data-testid="stHorizontalBlock"]:not(.st-key-shell *):not([class*="st-key-chips"] *)>[data-testid="stColumn"]{min-width:calc(50%% - .6rem)!important;flex:1 1 calc(50%% - .6rem)!important}
 .st-key-shell [data-testid="stColumn"]:has(.ag-brand) [data-testid="stVerticalBlock"],.st-key-shell [data-testid="stColumn"]:has(.ag-brand) [data-testid="stElementContainer"],.st-key-shell [data-testid="stColumn"]:has(.ag-brand) [data-testid="stMarkdown"]{height:auto!important;min-height:3rem}
 }
 """
